@@ -105,8 +105,3 @@ class DietaryRecipe(Recipe):
 
     def __str__(self):
         return f"[{self.diet_type}] {super().__str__()}"
-
-
-d = DietaryRecipe("Пицца", "веган", [Ingredient("Сыр", 100, "г")])
-print(d)
-# [веган] Рецепт: Пицца, состав: Сыр: 100.0 г
