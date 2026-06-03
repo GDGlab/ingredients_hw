@@ -26,4 +26,36 @@ class Ingredient:
         return self.name == other.name and self.unit == other.unit
 
 
-print(repr(Ingredient("Мука", 500, "г")))
+class Recipe:
+    def __init__(self, title: str, ingredients: list):
+        self.title = title
+        self.ingredients = ingredients
+
+    def add_ingredient(self, ingredient: Ingredient):
+        for ing in self.ingredients:
+            if ing == ingredient:
+                ing.quantity += ingredient.quantity
+                return
+        self.ingredients.append(ingredient)
+
+    @staticmethod
+    def is_valid_ratio(ratio):
+        if isinstance(ratio, (int, float)):
+            if ratio > 0:
+                return True
+        return False
+
+    def scale(self, ratio: float):
+        if not self.is_valid_ratio(ratio):
+            raise ValueError("Некорректный формат ввода ratio")
+        new_ingredients = []
+        for ing in self.ingredients:
+            new_ingredients.append(Ingredient(
+                ing.name, ing.quantity * ratio, ing.unit))
+        return Recipe(self.title, new_ingredients)
+
+    def __len__(self):
+        return len(self.ingredients)
+
+    def __str__(self):
+        return f"Рецепт: {self.title}, Cостав: {", ".join(str(x) for x in self.ingredients)}"
