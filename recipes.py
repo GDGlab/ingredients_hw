@@ -92,13 +92,3 @@ class ShoppingList:
         combined = ShoppingList()
         combined._items = self._items + other._items
         return combined
-
-
-a = ShoppingList()
-a.add_recipe(Recipe("A", [Ingredient("Мука", 100, "г")]), 1)
-b = ShoppingList()
-b.add_recipe(Recipe("B", [Ingredient("Соль", 5, "г")]), 1)
-c = a + b
-print(len(c._items))   # 2
-print(len(a._items))   # 1
-print(len(b._items))   # 1
