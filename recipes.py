@@ -59,3 +59,46 @@ class Recipe:
 
     def __str__(self):
         return f"Рецепт: {self.title}, Cостав: {", ".join(str(x) for x in self.ingredients)}"
+
+
+class ShoppingList:
+    def __init__(self):
+        self._items = []
+
+    def add_recipe(self, recipe: Recipe, portions: float):
+        if portions <= 0:
+            raise ValueError("Количество порций должно быть положительным")
+        scaled = recipe.scale(portions)
+        for ing in scaled.ingredients:
+            self._items.append((ing, scaled.title))
+
+    def remove_recipe(self, title: str):
+        self._items = [item for item in self._items if item[1] != title]
+
+    def get_list(self):
+        d = {}
+        ing_list = []
+        for tup in self._items:
+            if (tup[0].name, tup[0].unit) not in d.keys():
+                d[(tup[0].name, tup[0].unit)] = tup[0].quantity
+            else:
+                d[(tup[0].name, tup[0].unit)] += tup[0].quantity
+        for key, value in d.items():
+            ing_list.append(Ingredient(key[0], value, key[1]))
+        ing_list.sort(key=lambda i: i.name)
+        return ing_list
+
+    def __add__(self, other: ShoppingList):
+        combined = ShoppingList()
+        combined._items = self._items + other._items
+        return combined
+
+
+a = ShoppingList()
+a.add_recipe(Recipe("A", [Ingredient("Мука", 100, "г")]), 1)
+b = ShoppingList()
+b.add_recipe(Recipe("B", [Ingredient("Соль", 5, "г")]), 1)
+c = a + b
+print(len(c._items))   # 2
+print(len(a._items))   # 1
+print(len(b._items))   # 1
