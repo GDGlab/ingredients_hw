@@ -92,3 +92,21 @@ class ShoppingList:
         combined = ShoppingList()
         combined._items = self._items + other._items
         return combined
+
+
+class DietaryRecipe(Recipe):
+    def __init__(self, title, diet_type, ingredients=None):
+        super().__init__(title, ingredients if ingredients is not None else [])
+        self.diet_type = diet_type
+
+    def scale(self, ratio: float):
+        newie = super().scale(ratio)
+        return DietaryRecipe(self.title, self.diet_type, newie.ingredients)
+
+    def __str__(self):
+        return f"[{self.diet_type}] {super().__str__()}"
+
+
+d = DietaryRecipe("Пицца", "веган", [Ingredient("Сыр", 100, "г")])
+print(d)
+# [веган] Рецепт: Пицца, состав: Сыр: 100.0 г
